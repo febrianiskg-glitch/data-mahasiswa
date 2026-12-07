@@ -6,7 +6,7 @@ const express = require("express");
 const mysql = require("mysql2/promise");
 
 // 3. Membuat aplikasi web
-const VERSI = "1.0";
+const VERSI = "2.0"; // VERSI 2: tambah fitur cari berdasarkan NIM
 const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(express.urlencoded({ extended: true }));
@@ -57,6 +57,8 @@ const CSS = `
   .kosong { text-align: center; color: #888; }
   .pesan { background: #e6f4ea; color: #1e6b34; padding: 10px; border-radius: 4px; }
   .error { background: #fdecea; color: #a12622; padding: 10px; border-radius: 4px; }
+  form.cari { display: flex; gap: 8px; margin-bottom: 8px; } form.cari input { flex: 1; }
+  a.reset { align-self: center; font-size: 14px; }
   footer { margin-top: 24px; color: #888; font-size: 12px; }
 `;
 
@@ -102,7 +104,7 @@ function formMahasiswa(m = {}) {
 }
 
 // 10. Halaman utama: pesan, form tambah, dan tabel daftar mahasiswa
-function halamanUtama({ daftar, pesan, error }) {
+function halamanUtama({ daftar, pesan, error, cari = "" }) {
   const baris = daftar.length
     ? daftar.map((m, i) => `
       <tr>
@@ -116,7 +118,7 @@ function halamanUtama({ daftar, pesan, error }) {
           </form>
         </td>
       </tr>`).join("")
-    : `<tr><td colspan="7" class="kosong">Belum ada data mahasiswa.</td></tr>`;
+    : `<tr><td colspan="7" class="kosong">${cari ? `Mahasiswa dengan NIM "${esc(cari)}" tidak ditemukan.` : "Belum ada data mahasiswa."}</td></tr>`;
 
   return layout(`
     ${pesan ? `<p class="pesan">${esc(pesan)}</p>` : ""}
@@ -124,17 +126,30 @@ function halamanUtama({ daftar, pesan, error }) {
     <h2>Tambah Mahasiswa</h2>
     ${formMahasiswa()}
     <h2>Daftar Mahasiswa</h2>
+    <!-- VERSI 2: form pencarian berdasarkan NIM -->
+    <form class="cari" method="GET" action="/">
+      <input name="cari" placeholder="Cari berdasarkan NIM..." value="${esc(cari)}" maxlength="20">
+      <button type="submit">Cari</button>
+      ${cari ? `<a class="reset" href="/">Tampilkan semua</a>` : ""}
+    </form>
     <table>
       <tr><th>No</th><th>NIM</th><th>Nama</th><th>Jenis Kelamin</th><th>Program Studi</th><th>Email</th><th>Aksi</th></tr>
       ${baris}
     </table>`);
 }
 
-// 11. TAMPILKAN: ambil data dari database lalu tampilkan di halaman utama
+// 11. TAMPILKAN + CARI (versi 2): jika ada ?cari=..., tampilkan hanya NIM yang cocok
 app.get("/", async (req, res) => {
+  const cari = (req.query.cari || "").trim();
   try {
-    const [daftar] = await db.query("SELECT * FROM mahasiswa ORDER BY nim");
-    res.send(halamanUtama({ daftar, pesan: req.query.pesan, error: req.query.error }));
+    let daftar;
+    if (cari) {
+      [daftar] = await db.query("SELECT * FROM mahasiswa WHERE nim LIKE ? ORDER BY nim", [`%${cari}%`]);
+      console.log(`Cari NIM "${cari}": ${daftar.length} hasil`);
+    } else {
+      [daftar] = await db.query("SELECT * FROM mahasiswa ORDER BY nim");
+    }
+    res.send(halamanUtama({ daftar, pesan: req.query.pesan, error: req.query.error, cari }));
   } catch (err) {
     console.error("Gagal mengambil data:", err.message);
     res.status(500).send(halamanUtama({ daftar: [], error: "Gagal terhubung ke database. Periksa log aplikasi." }));
