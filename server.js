@@ -19,6 +19,7 @@ const db = mysql.createPool({
   password: process.env.DB_PASSWORD || "",
   database: process.env.DB_NAME || "db_mahasiswa",
   ssl: process.env.DB_SSL === "true" ? { rejectUnauthorized: true } : undefined,
+  allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY === "true",
 });
 
 // 5. Membuat tabel mahasiswa jika belum ada
