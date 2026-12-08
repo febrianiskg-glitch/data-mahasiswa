@@ -42,24 +42,30 @@ function esc(teks) {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 }
 
-// 7. Gaya tampilan (CSS)
+// 7. Gaya tampilan (CSS) - tampilan baru
 const CSS = `
-  body { font-family: Arial, sans-serif; max-width: 960px; margin: 30px auto; padding: 0 16px; color: #222; }
-  h1 { margin-bottom: 4px; } .sub { color: #666; margin-top: 0; }
-  form.isi { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f5f7fa; padding: 16px; border-radius: 8px; }
-  input, select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
-  button, .tombol { padding: 8px 14px; background: #1a56db; color: #fff; border: 0; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
-  .ubah { background: #d97706; } .hapus { background: #dc2626; } .batal { background: #6b7280; }
-  table { width: 100%; border-collapse: collapse; margin-top: 16px; }
-  th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
-  th { background: #1a56db; color: #fff; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 24px 16px; color: #1f2937; background: #eef2f7; }
+  h1 { margin: 0; padding: 20px 24px 4px; background: linear-gradient(90deg, #0f766e, #14b8a6); color: #fff; border-radius: 12px 12px 0 0; font-size: 26px; }
+  .sub { margin: 0 0 24px; padding: 0 24px 18px; background: linear-gradient(90deg, #0f766e, #14b8a6); color: #ccfbf1; border-radius: 0 0 12px 12px; }
+  h2 { color: #0f766e; font-size: 18px; border-left: 4px solid #14b8a6; padding-left: 10px; }
+  form.isi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+  input:focus, select:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,0.2); }
+  button, .tombol { padding: 9px 16px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+  button:hover, .tombol:hover { opacity: 0.85; }
+  .ubah { background: #f59e0b; } .hapus { background: #ef4444; } .batal { background: #64748b; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  th, td { padding: 12px; text-align: left; font-size: 14px; border-bottom: 1px solid #e2e8f0; }
+  th { background: #0f766e; color: #fff; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  tr:hover td { background: #f0fdfa; }
   td.aksi { white-space: nowrap; } td.aksi form { display: inline; }
-  .kosong { text-align: center; color: #888; }
-  .pesan { background: #e6f4ea; color: #1e6b34; padding: 10px; border-radius: 4px; }
-  .error { background: #fdecea; color: #a12622; padding: 10px; border-radius: 4px; }
+  .kosong { text-align: center; color: #94a3b8; }
+  .pesan { background: #dcfce7; color: #166534; padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; }
+  .error { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; border-left: 4px solid #ef4444; }
   form.cari { display: flex; gap: 8px; margin-bottom: 8px; } form.cari input { flex: 1; }
-  a.reset { align-self: center; font-size: 14px; }
-  footer { margin-top: 24px; color: #888; font-size: 12px; }
+  a.reset { align-self: center; font-size: 14px; color: #0f766e; }
+  footer { margin-top: 24px; color: #64748b; font-size: 12px; text-align: center; }
 `;
 
 // 8. Kerangka halaman (judul, CSS, dan nomor versi di bawah)
