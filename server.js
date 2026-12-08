@@ -43,31 +43,49 @@ function esc(teks) {
 }
 
 // 7. Gaya tampilan (CSS) - tampilan baru
+// 7. Gaya tampilan (CSS) - tema gelap modern
 const CSS = `
-  body { font-family: 'Segoe UI', Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 24px 16px; color: #1f2937; background: #eef2f7; }
-  h1 { margin: 0; padding: 20px 24px 4px; background: linear-gradient(90deg, #0f766e, #14b8a6); color: #fff; border-radius: 12px 12px 0 0; font-size: 26px; }
-  .sub { margin: 0 0 24px; padding: 0 24px 18px; background: linear-gradient(90deg, #0f766e, #14b8a6); color: #ccfbf1; border-radius: 0 0 12px 12px; }
-  h2 { color: #0f766e; font-size: 18px; border-left: 4px solid #14b8a6; padding-left: 10px; }
-  form.isi { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  input, select { padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
-  input:focus, select:focus { outline: none; border-color: #14b8a6; box-shadow: 0 0 0 3px rgba(20,184,166,0.2); }
-  button, .tombol { padding: 9px 16px; background: #0f766e; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
-  button:hover, .tombol:hover { opacity: 0.85; }
-  .ubah { background: #f59e0b; } .hapus { background: #ef4444; } .batal { background: #64748b; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-  th, td { padding: 12px; text-align: left; font-size: 14px; border-bottom: 1px solid #e2e8f0; }
-  th { background: #0f766e; color: #fff; }
-  tr:nth-child(even) td { background: #f8fafc; }
-  tr:hover td { background: #f0fdfa; }
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+  * { box-sizing: border-box; }
+  body { font-family: 'Poppins', 'Segoe UI', Arial, sans-serif; max-width: 1050px; margin: 0 auto; padding: 32px 18px; color: #e2e8f0; min-height: 100vh;
+         background: radial-gradient(circle at 10% 10%, #312e81 0%, transparent 40%), radial-gradient(circle at 90% 20%, #0e7490 0%, transparent 35%), #0b1120; background-attachment: fixed; }
+  h1 { margin: 0; font-size: 32px; font-weight: 700; background: linear-gradient(90deg, #a78bfa, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1::before { content: "🎓 "; -webkit-text-fill-color: initial; }
+  .sub { margin: 6px 0 28px; color: #94a3b8; font-size: 15px; }
+  h2 { font-size: 18px; font-weight: 600; color: #f8fafc; margin: 28px 0 12px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 6px; height: 22px; border-radius: 4px; background: linear-gradient(180deg, #a78bfa, #22d3ee); }
+  form.isi { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 22px; border-radius: 16px;
+             background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  input, select { padding: 11px 14px; border-radius: 10px; font-size: 14px; font-family: inherit; color: #f1f5f9;
+                  background: rgba(15,23,42,0.6); border: 1px solid rgba(148,163,184,0.25); transition: 0.2s; }
+  input::placeholder { color: #64748b; }
+  option { color: #0f172a; }
+  input:focus, select:focus { outline: none; border-color: #a78bfa; box-shadow: 0 0 0 3px rgba(167,139,250,0.25); }
+  button, .tombol { padding: 10px 18px; border: 0; border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; font-family: inherit;
+                    color: #fff; text-decoration: none; display: inline-block; transition: 0.2s;
+                    background: linear-gradient(90deg, #7c3aed, #06b6d4); box-shadow: 0 4px 14px rgba(124,58,237,0.35); }
+  button:hover, .tombol:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(6,182,212,0.4); }
+  .ubah { background: linear-gradient(90deg, #f59e0b, #f97316); box-shadow: 0 4px 12px rgba(245,158,11,0.3); }
+  .hapus { background: linear-gradient(90deg, #ef4444, #db2777); box-shadow: 0 4px 12px rgba(239,68,68,0.3); }
+  .batal { background: #334155; box-shadow: none; }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 12px; border-radius: 16px; overflow: hidden;
+          background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+  th, td { padding: 14px; text-align: left; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  th { background: linear-gradient(90deg, rgba(124,58,237,0.55), rgba(6,182,212,0.55)); color: #fff; font-weight: 600; letter-spacing: 0.3px; }
+  tr:last-child td { border-bottom: 0; }
+  tr:hover td { background: rgba(167,139,250,0.08); }
+  td:nth-child(2) { font-weight: 600; color: #67e8f9; }
+  td:nth-child(4) { color: #c4b5fd; }
   td.aksi { white-space: nowrap; } td.aksi form { display: inline; }
-  .kosong { text-align: center; color: #94a3b8; }
-  .pesan { background: #dcfce7; color: #166534; padding: 12px; border-radius: 8px; border-left: 4px solid #22c55e; }
-  .error { background: #fee2e2; color: #991b1b; padding: 12px; border-radius: 8px; border-left: 4px solid #ef4444; }
-  form.cari { display: flex; gap: 8px; margin-bottom: 8px; } form.cari input { flex: 1; }
-  a.reset { align-self: center; font-size: 14px; color: #0f766e; }
-  footer { margin-top: 24px; color: #64748b; font-size: 12px; text-align: center; }
+  td.aksi .tombol, td.aksi button { padding: 7px 14px; font-size: 13px; margin-right: 4px; }
+  .kosong { text-align: center; color: #64748b; padding: 28px; }
+  .pesan, .error { padding: 13px 16px; border-radius: 12px; font-weight: 500; }
+  .pesan { background: rgba(34,197,94,0.12); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+  .error { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+  form.cari { display: flex; gap: 10px; margin-bottom: 10px; } form.cari input { flex: 1; }
+  a.reset { align-self: center; font-size: 14px; color: #67e8f9; }
+  footer { margin-top: 32px; color: #64748b; font-size: 12px; text-align: center; }
 `;
-
 // 8. Kerangka halaman (judul, CSS, dan nomor versi di bawah)
 function layout(isi) {
   return `<!DOCTYPE html>
